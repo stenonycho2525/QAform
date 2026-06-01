@@ -12,6 +12,6 @@ class DashboardController extends Controller
             return view('dashboard', ['user' => $request->user()]);
         }
 
-        return redirect('/login');
+        return redirect('/register');
     }
 }

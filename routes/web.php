@@ -16,14 +16,13 @@ use App\Http\Controllers\DashboardController;
 */
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect()->route('register');
 });
-
-Route::get('/', [ContactController::class, 'index']);
-Route::post('/contacts/confirm', [ContactController::class, 'confirm']);
-Route::post('/contacts', [ContactController::class, 'store']);
 
 // 認証が必要なルート
 Route::middleware('auth')->group(function () {
-    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/contacts', [ContactController::class, 'index']);
+    Route::post('/contacts/confirm', [ContactController::class, 'confirm']);
+    Route::post('/contacts', [ContactController::class, 'store']);
 });
+
