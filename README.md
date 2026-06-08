@@ -51,6 +51,7 @@ MySQL 8.4.9
 
    .env.example をコピーして .env を作成
    ```bash
+   cd QAform
    cp .env.example .env
    ```
 
@@ -64,7 +65,7 @@ MySQL 8.4.9
     -w /var/www/html \
     -e COMPOSER_CACHE_DIR=/tmp/composer_cache \
     laravelsail/php82-composer:latest \
-    composer create-project laravel/laravel:^10.0 laravel-project
+    composer install
    ```
 
 4. **Laravel Sailの起動**
@@ -90,9 +91,9 @@ MySQL 8.4.9
 
 7. **フロントエンドのビルド**
 
+   JavaScriptのパッケージをインストールする
    ```bash
    ./vendor/bin/sail npm install
-   ./vendor/bin/sail npm run dev
    ```
 
 8. **アプリケーションへのアクセス**
